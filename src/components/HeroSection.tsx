@@ -10,7 +10,12 @@ export function HeroSection() {
     const video = videoRef.current;
     if (!video) return;
 
-    const startFromBeginning = () => {
+    const startFromBeginning = (event: Event) => {
+      const customEvent = event as CustomEvent<{ blobUrl?: string }>;
+      if (customEvent.detail?.blobUrl) {
+        video.src = customEvent.detail.blobUrl;
+        video.load();
+      }
       video.currentTime = 0;
       video.play().catch(() => {
         // Will retry on first scroll/touch if browser defers autoplay
