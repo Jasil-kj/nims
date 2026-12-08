@@ -1,12 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EVENT_CONFIG } from "@/config/event";
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [fallbackSrc, setFallbackSrc] = useState(EVENT_CONFIG.media.videoPath);
 
   useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    if (isMobile) {
+      setFallbackSrc(EVENT_CONFIG.media.mobileVideoPath);
+    }
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -61,6 +67,7 @@ export function HeroSection() {
       {/* Full-screen Background Video — starts after loading screen */}
       <video
         ref={videoRef}
+        src={fallbackSrc}
         muted
         loop
         playsInline
@@ -68,9 +75,7 @@ export function HeroSection() {
         poster={EVENT_CONFIG.media.posterPath}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
-      >
-        <source src={EVENT_CONFIG.media.videoPath} type="video/mp4" />
-      </video>
+      />
 
       {/* Subtle bottom gradient only for scroll indicator legibility */}
       <div

@@ -20,6 +20,7 @@ export interface EventConfig {
   venueNote: string;
   media: {
     videoPath: string;
+    mobileVideoPath: string;
     posterPath: string;
   };
   hero: {
@@ -50,12 +51,13 @@ export const EVENT_CONFIG: EventConfig = {
     month: "JANUARY",
     day: "09",
   },
-  time: "4:00 PM – 11:30 PM",
-  venue: "Grand Hyatt Dubai",
+  time: "TBA",
+  venue: "TBA",
   location: "Dubai, United Arab Emirates",
-  venueNote: "Suggested venue – final venue details to be confirmed.",
+  venueNote: "Time and venue details to be announced.",
   media: {
     videoPath: "/media/reunion-film.mp4",
+    mobileVideoPath: "/media/reunion-film-mobile.mp4",
     posterPath: "/media/reunion-poster.jpg",
   },
   hero: {

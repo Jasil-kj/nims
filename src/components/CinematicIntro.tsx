@@ -38,9 +38,13 @@ export function CinematicIntro() {
 
     async function preloadVideo() {
       let blobUrl: string | undefined;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      const targetVideoPath = isMobile
+        ? EVENT_CONFIG.media.mobileVideoPath
+        : EVENT_CONFIG.media.videoPath;
 
       try {
-        const response = await fetch(EVENT_CONFIG.media.videoPath);
+        const response = await fetch(targetVideoPath);
         if (response.ok && response.body) {
           const contentLength = Number(
             response.headers.get("Content-Length") || 0
